@@ -12,7 +12,7 @@ class sane::service (
   }
 
   if $start_dbus {
-    service { 'dbus':
+    service { 'messagebus':
       ensure => 'running',
       enable => true,
     }
