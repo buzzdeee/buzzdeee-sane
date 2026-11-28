@@ -39,6 +39,8 @@ class sane (
   $packages = $::sane::params::packages,
   $service_name = $::sane::params::service_name,
   $enable_hpaio = $::sane::params::enable_hpaio,
+  $start_avahi  = $::sane::params::start_avahi,
+  $start_dbus   = $::sane::params::start_dbus,
 ) inherits sane::params {
 
 
@@ -52,6 +54,8 @@ class sane (
 
   class { 'sane::service':
     service_name => $service_name,
+    start_avahi  => $start_avahi,
+    start_dbus   => $start_dbus,
   }
 
   Class['sane::install'] ->
