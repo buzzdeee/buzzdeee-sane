@@ -19,7 +19,7 @@ class sane::service (
   }
 
   if $start_avahi {
-    service { 'avahi-daemon':
+    service { 'avahi_daemon':
       ensure => 'running',
       enable => true,
     }
